@@ -6,7 +6,11 @@ Last Exam** (`physical-engineerings-last-exam`, $400,000, deadline
 
 Base: the official `physical-engineerings-last-exam/submission-template`
 (Pi coding agent on `google-cloud/claude-opus-5-5`), including its committed
-`artifacts/` dev-set run over all 29 public dev tasks.
+`artifacts/` dev-set run over all 29 public dev tasks (mean reward 0.491).
+The harness code on `main` is unchanged from the run that produced
+`artifacts/`. Proposed improvements (requirements ledger, draft-first rule,
+fresh-context review pass) are on branch `exp/process-guards` and have not
+been evaluated on the dev set yet.
 
 ## Repository layout (required at repo root)
 
@@ -22,7 +26,9 @@ Base: the official `physical-engineerings-last-exam/submission-template`
 | `LICENSE` | Apache-2.0 |
 | `artifacts/` | unpacked dev-set outputs + `manifest.json` from `eval/run.py` (≤512 MiB, ≤10k files, no LFS/symlinks) |
 | `scripts/preflight_check.py` | local formal-requirements check before submitting |
-| `WRITEUP_DRAFT.md` | Kaggle Writeup skeleton (≤2,000 words, 5 rubric criteria, 3 figures) |
+| `docs/WRITEUP.md` | Kaggle Writeup (≤2,000 words; SHA filled in on Kaggle) |
+| `docs/figures/` | Fig. 1–3 + cover, and `dev_summary.json` with every quoted number |
+| `scripts/make_figures.py` | rebuilds the figures from `artifacts/` (`uv run --with matplotlib python scripts/make_figures.py --kit <ple-kit>`) |
 | `ACTION_PLAN.md` | gap analysis: what is still missing for a prize-worthy entry |
 
 ## Validate locally

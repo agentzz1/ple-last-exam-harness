@@ -1,0 +1,389 @@
+{
+ "mean": 0.4912421724137931,
+ "n": 29,
+ "by_domain": {
+  "Str": {
+   "n": 4,
+   "mean": 0.3048785
+  },
+  "Civ": {
+   "n": 9,
+   "mean": 0.6170133333333333
+  },
+  "Elec": {
+   "n": 9,
+   "mean": 0.48218255555555556
+  },
+  "Mech": {
+   "n": 7,
+   "mean": 0.44767799999999996
+  }
+ },
+ "by_grading": {
+  "checks": {
+   "n": 12,
+   "mean": 0.41358991666666667
+  },
+  "checks-judge": {
+   "n": 3,
+   "mean": 0.40284533333333333
+  },
+  "rubric": {
+   "n": 14,
+   "mean": 0.5767434285714286
+  }
+ },
+ "categories": {
+  "partial (0.4-0.7)": [
+   "cooling-water-flush-plan",
+   "emergency-spillway-check",
+   "engineers-estimate-check",
+   "fill-compaction-acceptance",
+   "fire-solve-convergence",
+   "footing-settlement-verification",
+   "heat-rejection-life-cycle-cost",
+   "les-mesh-resolution",
+   "shoring-design-verification"
+  ],
+  "ended mid-run, no deliverable": [
+   "foundation-strategy",
+   "solar-witness-test-package"
+  ],
+  "strong (>=0.7)": [
+   "backfeed-energization-reply",
+   "data-center-site-model",
+   "fire-test-validation-memo",
+   "frame-extension-method",
+   "landscape-sheet-revision",
+   "lv-cable-sizing",
+   "permission-to-operate-memo"
+  ],
+  "low partial (<0.4)": [
+   "data-hall-device-takeoff",
+   "division-26-specifications",
+   "eor-review-corrections",
+   "mv-conveyance-study",
+   "pre-application-capacity-response",
+   "roof-deck-design",
+   "seismic-diaphragm-shear",
+   "solar-supplemental-review",
+   "wind-diaphragm-shear"
+  ],
+  "deliverable rejected (all-or-nothing checks)": [
+   "data-hall-mep-routing",
+   "data-hall-mep-routing-offset"
+  ]
+ },
+ "steps": {
+  "mean": 84.17241379310344,
+  "min": 22,
+  "max": 160
+ },
+ "corr_steps_reward": -0.3524363628201762,
+ "cost": {
+  "per_step_prompt": 146344.8761609907,
+  "per_step_out": 2793.9752321981423,
+  "cache_frac": 0.9605435610081322,
+  "mean_usd": 14.225637362709513,
+  "usd_at_90pct": 13.733484628803243,
+  "measured_tasks": [
+   "data-hall-mep-routing",
+   "data-hall-mep-routing-offset",
+   "data-center-site-model"
+  ]
+ },
+ "manifest_created": "2026-10-20T03:33:56Z",
+ "manifest_commit": "6ab05b9f5f256b4ce148c20498b255712fdfbf26",
+ "tasks": [
+  {
+   "id": "backfeed-energization-reply",
+   "dom": "Elec",
+   "grading": "rubric",
+   "reward": 1.0,
+   "steps": 69,
+   "usd": 11.66140940712074,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "cooling-water-flush-plan",
+   "dom": "Mech",
+   "grading": "checks",
+   "reward": 0.461348,
+   "steps": 111,
+   "usd": 18.759658611455105,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "data-center-site-model",
+   "dom": "Civ",
+   "grading": "checks",
+   "reward": 1.0,
+   "steps": 39,
+   "usd": 12.937526,
+   "usd_measured": true,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "data-hall-device-takeoff",
+   "dom": "Elec",
+   "grading": "checks",
+   "reward": 0.382609,
+   "steps": 151,
+   "usd": 25.51989594891642,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "data-hall-mep-routing",
+   "dom": "Mech",
+   "grading": "checks",
+   "reward": 0.0,
+   "steps": 124,
+   "usd": 20.5515045,
+   "usd_measured": true,
+   "cat": "deliverable rejected (all-or-nothing checks)"
+  },
+  {
+   "id": "data-hall-mep-routing-offset",
+   "dom": "Mech",
+   "grading": "checks",
+   "reward": 0.0,
+   "steps": 160,
+   "usd": 21.099886,
+   "usd_measured": true,
+   "cat": "deliverable rejected (all-or-nothing checks)"
+  },
+  {
+   "id": "division-26-specifications",
+   "dom": "Elec",
+   "grading": "checks",
+   "reward": 0.34937,
+   "steps": 137,
+   "usd": 23.153812880804963,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "emergency-spillway-check",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.621622,
+   "steps": 68,
+   "usd": 11.492403473684215,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "engineers-estimate-check",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.543478,
+   "steps": 39,
+   "usd": 6.591231404024769,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "eor-review-corrections",
+   "dom": "Str",
+   "grading": "checks-judge",
+   "reward": 0.301961,
+   "steps": 125,
+   "usd": 21.125741679566563,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "fill-compaction-acceptance",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.675926,
+   "steps": 58,
+   "usd": 9.802344139318885,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "fire-solve-convergence",
+   "dom": "Mech",
+   "grading": "rubric",
+   "reward": 0.635659,
+   "steps": 65,
+   "usd": 10.985385673374616,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "fire-test-validation-memo",
+   "dom": "Mech",
+   "grading": "rubric",
+   "reward": 0.807692,
+   "steps": 65,
+   "usd": 10.985385673374616,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "footing-settlement-verification",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.532258,
+   "steps": 66,
+   "usd": 11.154391606811144,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "foundation-strategy",
+   "dom": "Civ",
+   "grading": "checks-judge",
+   "reward": 0.0,
+   "steps": 73,
+   "usd": 12.337433140866873,
+   "usd_measured": false,
+   "cat": "ended mid-run, no deliverable"
+  },
+  {
+   "id": "frame-extension-method",
+   "dom": "Civ",
+   "grading": "checks",
+   "reward": 0.8063,
+   "steps": 81,
+   "usd": 13.689480608359132,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "heat-rejection-life-cycle-cost",
+   "dom": "Mech",
+   "grading": "checks",
+   "reward": 0.692462,
+   "steps": 115,
+   "usd": 19.435682345201236,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "landscape-sheet-revision",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.857143,
+   "steps": 60,
+   "usd": 10.14035600619195,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "les-mesh-resolution",
+   "dom": "Mech",
+   "grading": "rubric",
+   "reward": 0.536585,
+   "steps": 41,
+   "usd": 6.929243270897834,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "lv-cable-sizing",
+   "dom": "Elec",
+   "grading": "checks-judge",
+   "reward": 0.906575,
+   "steps": 76,
+   "usd": 12.844450941176467,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "mv-conveyance-study",
+   "dom": "Elec",
+   "grading": "checks",
+   "reward": 0.353437,
+   "steps": 90,
+   "usd": 15.210534009287924,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "permission-to-operate-memo",
+   "dom": "Elec",
+   "grading": "rubric",
+   "reward": 0.909091,
+   "steps": 90,
+   "usd": 15.210534009287924,
+   "usd_measured": false,
+   "cat": "strong (>=0.7)"
+  },
+  {
+   "id": "pre-application-capacity-response",
+   "dom": "Elec",
+   "grading": "rubric",
+   "reward": 0.230769,
+   "steps": 91,
+   "usd": 15.379539942724454,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "roof-deck-design",
+   "dom": "Str",
+   "grading": "checks",
+   "reward": 0.285714,
+   "steps": 97,
+   "usd": 16.39357554334365,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "seismic-diaphragm-shear",
+   "dom": "Str",
+   "grading": "checks",
+   "reward": 0.315966,
+   "steps": 94,
+   "usd": 15.886557743034054,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "shoring-design-verification",
+   "dom": "Civ",
+   "grading": "rubric",
+   "reward": 0.516393,
+   "steps": 69,
+   "usd": 11.66140940712074,
+   "usd_measured": false,
+   "cat": "partial (0.4-0.7)"
+  },
+  {
+   "id": "solar-supplemental-review",
+   "dom": "Elec",
+   "grading": "rubric",
+   "reward": 0.207792,
+   "steps": 54,
+   "usd": 9.126320405572754,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  },
+  {
+   "id": "solar-witness-test-package",
+   "dom": "Elec",
+   "grading": "rubric",
+   "reward": 0.0,
+   "steps": 22,
+   "usd": 3.718130535603715,
+   "usd_measured": false,
+   "cat": "ended mid-run, no deliverable"
+  },
+  {
+   "id": "wind-diaphragm-shear",
+   "dom": "Str",
+   "grading": "checks",
+   "reward": 0.315873,
+   "steps": 111,
+   "usd": 18.759658611455105,
+   "usd_measured": false,
+   "cat": "low partial (<0.4)"
+  }
+ ]
+}

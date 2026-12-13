@@ -5,7 +5,12 @@ advance). Stage 2 = 56 hidden tasks × 3 runs, mean score ≥ 0.138 required to 
 on the prize-eligible performance-cost Pareto frontier; prizes to top 3 on the
 frontier ranked by mean Stage-2 score ($250k/$100k/$50k).
 
-## Done (this session)
+## Status 2026-12-13 (session 2)
+- Figures + cover generated from artifacts (`scripts/make_figures.py`), writeup in `docs/WRITEUP.md`.
+- `exp/process-guards` branch: harness changes targeting observed failures; NOT dev-evaluated.
+- Blockers: no google-cloud proxy; local Docker VM 7.7 GB (< 16.25 GB slot); Kaggle writeup needs browser login.
+
+## Done (session 1)
 - Full rules/evaluation/requirements extracted from Kaggle API pages.
 - Official kit (`google-research/ple`) + submission template cloned; 5 sample
   harnesses inspected (minimal, plan-verify, custom-openai, node-protocol, pi-opus).
