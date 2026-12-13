@@ -69,7 +69,41 @@ NOTE = (
     " deliverable exactly where and in the format the instruction asks, and"
     " check what you wrote. When you are done, reply with a short summary of"
     " what you delivered and where."
+    # exp/process-guards: rules derived from the dev-set failure analysis
+    "\n\nProcess rules:\n"
+    "1. Before analysis, write `requirements.md` in a scratch folder: every"
+    " explicit requirement of the brief (deliverable paths, file formats,"
+    " required columns/fields, units, governing code editions, superseded"
+    " documents to ignore), each with the file and section it comes from.\n"
+    "2. Write a complete, schema-valid first version of every deliverable"
+    " early (within the first quarter of your effort), then refine it in"
+    " place. A run that ends without a file scores 0.\n"
+    "3. State units on every number and convert explicitly; quote the code"
+    " clause, table and edition you apply; read dimensions and notes from the"
+    " drawings' callouts rather than assuming typical values.\n"
+    "4. Your own model agreeing with itself is not verification. Check each"
+    " item of `requirements.md` against the deliverable on disk and against"
+    " the source documents, and say plainly which items you could not"
+    " verify.\n"
+    "5. Never end your turn with a plan or a question: only end when the"
+    " deliverables are on disk."
 )
+VERIFY = (
+    "A previous agent session worked on the task below and has ended. Its"
+    " closing summary follows the task. Act as an independent reviewing"
+    " engineer with fresh eyes: (1) list the brief's explicit requirements"
+    " (paths, formats, fields, units, code editions); (2) open the"
+    " deliverables on disk and check each requirement against them and the"
+    " source documents; (3) if a deliverable is missing, produce it; (4) fix"
+    " every concrete defect in place, without restarting work that is"
+    " correct. Finish with a short summary of the final deliverables and"
+    " where they are.\n\n# Task\n{instruction}\n\n# Previous session's"
+    " summary\n{summary}"
+)
+# Run the fresh-context review pass only if at least this share of the task
+# budget (and at least MIN_VERIFY_SEC) is left after the main session.
+VERIFY_SHARE = 0.15
+MIN_VERIFY_SEC = 900
 
 
 def provider() -> tuple[str, dict[str, Any]]:
@@ -223,22 +257,10 @@ class Run:
       await self.on_event(event)
 
 
-async def solve(session: taskbridge.Session) -> str:
-  """Runs Pi on a single task and returns the final response.
-
-  Creates an isolated temporary agent home, configures tools and MCP servers to
-  communicate through `taskbridge.Relay`, and feeds the task instruction on
-  standard input.
-
-  Args:
-    session: Active task session.
-
-  Returns:
-    The final message produced by Pi.
-
-  Raises:
-    RuntimeError: If Pi exits before the model produces any assistant reply.
-  """
+async def pi_session(
+    session: taskbridge.Session, stdin_text: str
+) -> tuple[Run, Any]:
+  """Runs one headless Pi session on the task and returns its run record."""
   with tempfile.TemporaryDirectory(
       prefix="pi-",
       dir=os.environ.get("HOME") or None,
@@ -291,13 +313,46 @@ async def solve(session: taskbridge.Session) -> str:
           env=env,
           cwd=str(work),
           on_line=run.on_line,
-          stdin=session.instruction.encode(),
+          stdin=stdin_text.encode(),
           stop_before_sec=STOP_BEFORE_SEC,
           log_prefix="pi: ",
       )
+  return run, done
+
+
+async def solve(session: taskbridge.Session) -> str:
+  """Runs Pi on the task, then an optional fresh-context review session.
+
+  Args:
+    session: Active task session.
+
+  Returns:
+    The final message produced by Pi.
+
+  Raises:
+    RuntimeError: If Pi exits before the model produces any assistant reply.
+  """
+  budget = session.limits.get("agent_timeout_sec")
+  run, done = await pi_session(session, session.instruction)
   if not run.replies:
     raise RuntimeError(
         f"pi exited with {done.code} before the model answered:"
         f" {done.stderr[-2000:]}"
     )
+  left = session.time_left()
+  if (
+      left is not None
+      and isinstance(budget, (int, float))
+      and left >= max(MIN_VERIFY_SEC, VERIFY_SHARE * budget)
+      and not session.cancelled.is_set()
+  ):
+    await session.log(f"pi: review pass with {left:.0f}s left")
+    summary = session.final_message or "(no summary: the session stopped early)"
+    try:
+      await pi_session(
+          session,
+          VERIFY.format(instruction=session.instruction, summary=summary),
+      )
+    except Exception as e:  # keep the first session's result
+      await session.log(f"pi: review pass failed: {e!r}")
   return session.final_message or "(pi stopped without a final message)"
